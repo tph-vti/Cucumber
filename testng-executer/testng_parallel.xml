@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Parallel Testing Suite" parallel="classes" thread-count="2">
+    <test name="login-tests">
+        <classes>
+            <class name="LoginTest"/>
+        </classes>
+    </test>
+    <test name="alert-tests">
+        <classes>
+            <class name="tests.AlertTest"/>
+        </classes>
+    </test>
+</suite>
