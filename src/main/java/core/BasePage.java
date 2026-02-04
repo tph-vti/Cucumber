@@ -8,8 +8,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
+import org.openqa.selenium.Keys;
 import utils.Helper;
+import utils.FileHelper;
+import java.util.List;
 
 public class BasePage extends Helper {
     WebDriver driver;
@@ -177,6 +179,20 @@ public class BasePage extends Helper {
         return text;
     }
 
+    protected WebElement getElement(By selector) {
+        return getWait(TestSettings.WAIT_ELEMENT)
+                .until(ExpectedConditions.visibilityOfElementLocated(selector));
+    }
+
+    protected void pressEnter(By selector) {
+        driver.findElement(selector).sendKeys(Keys.ENTER);
+    }
+
+    protected void scrollIntoView(By selector) {
+        WebElement el = driver.findElement(selector);
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView(true);", el);
+    }
 
     /**
      * Switches the driver's context to the currently active alert.

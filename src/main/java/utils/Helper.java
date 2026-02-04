@@ -80,21 +80,26 @@ public class Helper {
         }
     }
 
-    public String captureScreenshot(String testName) {
+    protected String captureScreenshot(String screenshotName) {
         try {
-            TakesScreenshot ts = (TakesScreenshot) DriverManager.getDriver();
-            File source = ts.getScreenshotAs(OutputType.FILE);
-            
-            // Lưu ảnh vào thư mục "screenshots" với tên là tên test case
-            String filePath = Paths.get(Constants.SCREENSHOTS_PATH, testName+".png").toString();
-            File destination = new File(filePath);
-            FileHandler.copy(source, destination);
-            
-            logger.info("Screenshot taken: " + destination.getAbsolutePath());
-            return destination.getAbsolutePath();
-        } catch (IOException e) {
-            logger.error("Exception while taking screenshot: " + e.getMessage());
+            String screenshotDir = System.getProperty("user.dir") + "/screenshots";
+            Files.createDirectories(Paths.get(screenshotDir));
+
+            String screenshotPath =
+                    screenshotDir + "/" + screenshotName + ".png";
+
+            File src = ((org.openqa.selenium.TakesScreenshot)
+                    DriverManager.getDriver())
+                    .getScreenshotAs(org.openqa.selenium.OutputType.FILE);
+
+            Files.copy(src.toPath(), Paths.get(screenshotPath));
+
+            return screenshotPath;
+
+        } catch (Exception e) {
+            logger.error("Failed to capture screenshot", e);
+            return null;
         }
-        return null;
     }
+
 }
