@@ -1,5 +1,6 @@
 {
   "automationtesting": {
-    "base_url": "https://demo.automationtesting.in"
+    "base_url": "https://demo.automationtesting.in",
+    "demo_qa_url": "https://demoqa.com"
   }
 }

@@ -21,5 +21,4 @@ public class LoginPage extends BasePage {
         waitForElementInvisible(LoginPageSelector.TXT_EMAIL);
         return new RegisterPage();
     }
-
 }

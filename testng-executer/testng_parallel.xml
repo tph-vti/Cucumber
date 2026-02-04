@@ -3,7 +3,7 @@
 <suite name="Parallel Testing Suite" parallel="classes" thread-count="2">
     <test name="login-tests">
         <classes>
-            <class name="LoginTest"/>
+            <class name="tests.LoginTest"/>
         </classes>
     </test>
     <test name="alert-tests">

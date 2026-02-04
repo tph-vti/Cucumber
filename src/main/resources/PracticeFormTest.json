@@ -1,0 +1,43 @@
+{
+  "validForm": {
+    "firstName": "Hoang",
+    "lastName": "Tran",
+    "email": "phuochoangdtu@gmail.com",
+    "gender": "Male",
+    "phoneNumber": "0123456789",
+    "dateOfBirth": "15 Aug 1995",
+    "subjects": ["Maths", "Physics"],
+    "hobbies": ["Sports", "Reading"],
+    "currentAddress": "123 Main Street",
+    "state": "NCR",
+    "city": "Delhi"
+  },
+
+  "emptyGender": {
+    "firstName": "Hoang",
+    "lastName": "Tran",
+    "email": "phuochoangdtu",
+    "gender": "",
+    "phoneNumber": "0123456789",
+    "dateOfBirth": "15 Aug 1995",
+    "subjects": ["Maths", "Physics"],
+    "hobbies": ["Sports", "Reading"],
+    "currentAddress": "123 Main Street",
+    "state": "NCR",
+    "city": "Delhi"
+  },
+
+  "invalidPhone": {
+    "firstName": "Hoang",
+    "lastName": "Tran",
+    "email": "phuochoangdtu",
+    "gender": "Male",
+    "phoneNumber": "012345",
+    "dateOfBirth": "15 Aug 1995",
+    "subjects": ["Maths", "Physics"],
+    "hobbies": ["Sports", "Reading"],
+    "currentAddress": "123 Main Street",
+    "state": "NCR",
+    "city": "Delhi"
+  }
+}

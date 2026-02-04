@@ -2,9 +2,6 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
 
 <suite name="Single Testing Suite">
-    <listeners>
-        <listener class-name="ListenerTest" />
-    </listeners>
     <test name="alert-tests">
         <classes>
             <class name="tests.AlertTest"/>

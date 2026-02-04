@@ -8,10 +8,12 @@ import org.testng.ITestResult;
 import org.testng.Assert;
 import org.testng.annotations.*;
 import core.BasePage;
+import utils.FileHelper;
 import utils.Helper;
 import java.net.MalformedURLException;
 import java.nio.file.Paths;
 import java.nio.file.Files;
+import java.util.List;
 
 public class BaseTest extends Helper {
     protected DriverManager driverManager;
@@ -32,7 +34,7 @@ public class BaseTest extends Helper {
         logger.info("[Setup] Environment: {}", TestSettings.TEST_ENV);
         logger.info("[Setup] Browser: {}", TestSettings.BROWSER_TYPE);
         logger.info("========================================");
-        
+
         driverManager = new DriverManager();
         basePage = new BasePage();
         basePage.navigateTo(TestSettings.BASE_URL);
@@ -51,25 +53,50 @@ public class BaseTest extends Helper {
     }
 
     @AfterMethod
-    public void afterMethod(ITestContext context, ITestResult result) {
-        String methodName = context.getCurrentXmlTest().getName();
-        logger.info("[AfterMethod] Finished method: " + methodName);
-        if (result.getStatus() == ITestResult.FAILURE) {
-            logger.error("Test Failed: " + result.getTestName() + " - " + result.getName());
+    public void afterMethod(ITestResult result) {
 
-            // 2. Thực hiện chụp màn hình
-            if (DriverManager.getDriver() != null) {
-                String screenshotPath = captureScreenshot(result.getName()+"_afterMethod");
-                // Attach screenshot to Allure report
-                try {
-                    byte[] screenshotBytes = Files.readAllBytes(Paths.get(screenshotPath));
-                    Allure.addAttachment("Screenshot on Failure", "image/png", new java.io.ByteArrayInputStream(screenshotBytes), "png");
-                } catch (java.io.IOException e) {
-                    logger.error("Failed to attach screenshot to Allure report", e);
+        String methodName = result.getMethod().getMethodName();
+        logger.info("[AfterMethod] Finished method: {}", methodName);
+
+        if (result.getStatus() == ITestResult.FAILURE) {
+
+            logger.error("Test Failed: {} - {}", result.getTestClass().getName(), methodName);
+
+            if (DriverManager.getDriver() == null) {
+                logger.error("Driver is null. Skip taking screenshot.");
+                return;
+            }
+
+            try {
+                // 1. Ensure screenshots directory exists
+                String screenshotDir = System.getProperty("user.dir") + "/screenshots";
+                Files.createDirectories(Paths.get(screenshotDir));
+
+                // 2. Capture screenshot
+                String screenshotPath = captureScreenshot(methodName + "_afterMethod");
+
+                if (screenshotPath == null) {
+                    logger.error("captureScreenshot returned null");
+                    return;
                 }
+
+                // 3. Attach to Allure
+                byte[] screenshotBytes = Files.readAllBytes(Paths.get(screenshotPath));
+                Allure.addAttachment(
+                        "Screenshot on Failure - " + methodName,
+                        "image/png",
+                        new java.io.ByteArrayInputStream(screenshotBytes),
+                        "png"
+                );
+
+                logger.info("Screenshot captured at: {}", screenshotPath);
+
+            } catch (Exception e) {
+                logger.error("Exception while taking screenshot", e);
             }
         }
     }
+
 
     @AfterClass
     public void teardown(ITestContext context){
@@ -115,5 +142,13 @@ public class BaseTest extends Helper {
     protected void verifyEquals(Object actual, Object expected, String message) {
         Assert.assertEquals(actual, expected, message);
         logger.info("[ASSERTION PASSED] " + message);
+    }
+
+    protected String getStringData(String fileName, String jsonPath) {
+        return FileHelper.getString(fileName, jsonPath);
+    }
+
+    protected List<String> getListData(String fileName, String jsonPath) {
+        return FileHelper.getList(fileName, jsonPath);
     }
 }
